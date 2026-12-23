@@ -16,6 +16,22 @@
             background: #f4f7f5;
             font-family: Arial, sans-serif;
         }
+        
+        .navbar {
+            width: 100%;
+            height: 70px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .dropdown-item {
+            font-size: 14px;
+        }
+
+        .navbar .dropdown-item:hover {
+            background-color: #f1f5f9;
+        }
 
         .sidebar {
             width: 250px;
@@ -50,7 +66,8 @@
 
         .main-content {
             margin-left: 250px;
-            padding: 25px;
+            min-height: 100vh;
+            background-color: #f8f9fa;
         }
 
         .topbar {
@@ -81,8 +98,17 @@
 
         <small class="text-white-50">MENU UTAMA</small>
 
-        <a href="{{ route('dashboard') }}" class="active">
+        <a href="{{ route(
+            auth()->user()->role === 'owner'
+                ? 'owner.dashboard'
+                : (auth()->user()->role === 'admin'
+                    ? 'admin.dashboard'
+                    : 'kasir.dashboard')) }}" class="{{ request()->routeIs('*.dashboard') ? 'active' : '' }}">
             <i class="fa-solid fa-house me-2"></i> Dashboard
+        </a>
+
+        <a href="#">
+            <i class="fa-solid fa-users me-2"></i> Karyawan
         </a>
 
         <a href="#">
@@ -101,7 +127,7 @@
             <i class="fa-solid fa-wallet me-2"></i> Piutang
         </a>
 
-        <a href="#">
+        <a href="{{ route('branches.index') }}" class="{{ request()->routeIs('branches.index') ? 'active' : '' }}">
             <i class="fa-solid fa-store me-2"></i> Cabang
         </a>
 
@@ -110,24 +136,27 @@
         </a>
     </aside>
 
-    <main class="main-content">
+    <div class="wrapper">
+        <div class="main-content">
+            @include('dashboard.navbar')
 
-        <div class="topbar d-flex justify-content-between align-items-center">
-            <div>
-                <h5 class="mb-0">AGRI POS - Bintang Timur</h5>
-                <small class="text-muted">Sistem Informasi Penjualan dan Persediaan</small>
-            </div>
-
-            <div>
-                <span class="badge bg-success">Mode Pengembangan</span>
-            </div>
+            <main class="p-4">
+                @yield('content')
+            </main>
         </div>
+    </div>
+
+    {{-- <main class="main-content">
+
+        @include('dashboard.navbar')
 
         @yield('content')
 
-    </main>
+    </main> --}}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
+
 </html>
