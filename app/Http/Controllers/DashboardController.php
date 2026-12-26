@@ -28,13 +28,37 @@ class DashboardController extends Controller
     // Dashboard Admin
     public function admin()
     {
-        return view('admin.dashboard');
+        $branches = Branch::where('status', 'aktif')
+            ->orderBy('branch_name', 'asc')
+            ->get();
+        
+        $totalAktif = Branch::where('status', 'aktif')->count();
+
+        $totalNonaktif = Branch::where('status', 'nonaktif')->count();
+
+        return view('admin.dashboard', compact(
+            'branches',
+            'totalAktif',
+            'totalNonaktif'
+        ));
     }
 
     // Dashboard Kasir
     public function kasir()
     {
-        return view('kasir.dashboard');
+        $branches = Branch::where('status', 'aktif')
+            ->orderBy('branch_name', 'asc')
+            ->get();
+
+        $totalAktif = Branch::where('status', 'aktif')->count();
+
+        $totalNonaktif = Branch::where('status', 'nonaktif')->count();
+
+        return view('kasir.dashboard', compact(
+            'branches',
+            'totalAktif',
+            'totalNonaktif'
+        ));
     }
 
     // Dashboard utama / daftar cabang

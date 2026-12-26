@@ -93,48 +93,7 @@
 
 <body>
 
-    <aside class="sidebar">
-        <h4><i class="fa-solid fa-leaf"></i> AGRI POS</h4>
-
-        <small class="text-white-50">MENU UTAMA</small>
-
-        <a href="{{ route(
-            auth()->user()->role === 'owner'
-                ? 'owner.dashboard'
-                : (auth()->user()->role === 'admin'
-                    ? 'admin.dashboard'
-                    : 'kasir.dashboard')) }}" class="{{ request()->routeIs('*.dashboard') ? 'active' : '' }}">
-            <i class="fa-solid fa-house me-2"></i> Dashboard
-        </a>
-
-        <a href="#">
-            <i class="fa-solid fa-users me-2"></i> Karyawan
-        </a>
-
-        <a href="#">
-            <i class="fa-solid fa-cash-register me-2"></i> Kasir
-        </a>
-
-        <a href="#">
-            <i class="fa-solid fa-box me-2"></i> Produk & Stok
-        </a>
-
-        <a href="#">
-            <i class="fa-solid fa-cart-shopping me-2"></i> Pembelian
-        </a>
-
-        <a href="#">
-            <i class="fa-solid fa-wallet me-2"></i> Piutang
-        </a>
-
-        <a href="{{ route('branches.index') }}" class="{{ request()->routeIs('branches.index') ? 'active' : '' }}">
-            <i class="fa-solid fa-store me-2"></i> Cabang
-        </a>
-
-        <a href="#">
-            <i class="fa-solid fa-database me-2"></i> Data & Backup
-        </a>
-    </aside>
+    @include('dashboard.sidebar')
 
     <div class="wrapper">
         <div class="main-content">
