@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\KaryawanController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman awal
@@ -21,16 +22,64 @@ Route::middleware('guest')->group(function () {
 
 });
 
-// Halaman setelah login
+// Logout
 Route::middleware('auth')->group(function () {
 
-    // Logout
     Route::post('/logout', [LoginController::class, 'logout'])
         ->name('logout');
 
+});
+
+// ROUTE OWNER
+Route::middleware(['auth'])
+    ->prefix('owner')
+    ->name('owner.')
+    ->group(function () {
+
+        // MANAJEMEN CABANG
+        Route::resource('branches', BranchController::class);
+
+        // MANAJEMEN KARYAWAN
+        Route::prefix('employee')
+            ->name('employee.')
+            ->group(function () {
+
+                Route::get('/', [KaryawanController::class, 'index'])
+                    ->name('index');
+
+                Route::get('/create', [KaryawanController::class, 'create'])
+                    ->name('create');
+
+                Route::post('/', [KaryawanController::class, 'store'])
+                    ->name('store');
+
+                Route::get('/{id}', [KaryawanController::class, 'show'])
+                    ->name('show');
+
+                Route::get('/{id}/edit', [KaryawanController::class, 'edit'])
+                    ->name('edit');
+
+                Route::put('/{id}', [KaryawanController::class, 'update'])
+                    ->name('update');
+
+                Route::delete('/{id}', [KaryawanController::class, 'destroy'])
+                    ->name('destroy');
+
+                Route::patch('/{id}/toggle-status', [KaryawanController::class, 'toggleStatus'])
+                    ->name('toggleStatus');
+            });
+    });
+
+// DASHBOARD
+Route::middleware(['auth'])->group(function () {
+
     // Dashboard Owner
-    Route::get('/owner/dashboard', [DashboardController::class, 'owner'])
+    Route::get('/dashboard', [DashboardController::class, 'index'])
         ->name('owner.dashboard');
+
+    // Memilih cabang
+    Route::post('/owner/switch-branch', [DashboardController::class, 'switchBranch'])
+        ->name('owner.switchBranch');
 
     // Dashboard Admin
     Route::get('/admin/dashboard', [DashboardController::class, 'admin'])
@@ -40,25 +89,5 @@ Route::middleware('auth')->group(function () {
     Route::get('/kasir/dashboard', [DashboardController::class, 'kasir'])
         ->name('kasir.dashboard');
 
-    // Dashboard utama / daftar cabang
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
-    
-    // Cabang
-    Route::resource('branches', BranchController::class);
-    Route::post('/branches/select', [DashboardController::class, 'selectBranch'])
-        ->name('branches.select');
-
 });
 
-// Route::get('/', function () {
-//     return redirect()->route('dashboard');
-// });
-
-// Route::get('/dashboard', [DashboardController::class, 'index'])
-//     ->name('dashboard');
-
-// Route::resource('branches', BranchController::class);
-
-// Route::post('/pilih-cabang', [DashboardController::class, 'selectBranch'])
-//     ->name('branches.select');

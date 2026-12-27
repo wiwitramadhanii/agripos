@@ -12,7 +12,7 @@ class BranchController extends Controller
     {
         $branches = Branch::latest()->get();
 
-        return view('branches.index', compact('branches'));
+        return view('owner.branches.index', compact('branches'));
     }
 
     // Menyimpan data cabang
@@ -29,14 +29,14 @@ class BranchController extends Controller
         Branch::create($validated);
 
         return redirect()
-            ->route('branches.index')
+            ->route('owner.branches.index')
             ->with('success', 'Data cabang berhasil ditambahkan.');
     }
 
     // Menampilkan detail cabang
     public function show(Branch $branch)
     {
-        return view('branches.show', compact('branch'));
+        return view('owner.branches.show', compact('branch'));
     }
 
     // Memperbarui data cabang
@@ -53,7 +53,7 @@ class BranchController extends Controller
         $branch->update($validated);
 
         return redirect()
-            ->route('branches.index')
+            ->route('owner.branches.index')
             ->with('success', 'Data cabang berhasil diperbarui.');
     }
 
@@ -63,15 +63,15 @@ class BranchController extends Controller
         $branch->delete();
 
         return redirect()
-            ->route('branches.index')
+            ->route('owner.branches.index')
             ->with('success', 'Data cabang berhasil dihapus.');
     }
 
     public function create() {
-        return view('branches.create');
+        return view('owner.branches.create');
     }
 
     public function edit(Branch $branch) {
-        return view('branches.edit', compact('branch'));
+        return view('owner.branches.edit', compact('branch'));
     }
 }

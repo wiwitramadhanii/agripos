@@ -88,6 +88,21 @@
                 margin-left: 0;
             }
         }
+        .btn-agripos {
+            background-color: #198754;
+            border-color: #198754;
+            color: #fff;
+        }
+        
+        .btn-agripos:hover {
+            background-color: #157347;
+            border-color: #146c43;
+            color: #fff;
+        }
+        
+        .btn-agripos:focus {
+            box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
+        }
     </style>
 </head>
 

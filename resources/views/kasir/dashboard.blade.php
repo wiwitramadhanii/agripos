@@ -6,41 +6,6 @@
 
     <h4 class="mb-4">Dashboard</h4>
 
-    <div class="row mb-4">
-        <div class="col-md-4">
-    
-            <label class="font-weight-bold">
-                <i class="fas fa-store mr-1"></i>
-                Pilih Cabang Aktif
-            </label>
-    
-            <form action="{{ route('branches.select') }}" method="POST">
-                @csrf
-    
-                <div class="branch-dropdown">
-                    <select name="branch_id"
-                            class="form-control branch-select"
-                            onchange="this.form.submit()">
-    
-                        <option value="">-- Pilih Cabang --</option>
-    
-                        @foreach($branches as $branch)
-                            <option value="{{ $branch->id }}"
-                                {{ session('active_branch') == $branch->id ? 'selected' : '' }}>
-                                {{ $branch->branch_name }}
-                            </option>
-                        @endforeach
-    
-                    </select>
-    
-                    <i class="fas fa-chevron-down dropdown-arrow"></i>
-                </div>
-    
-            </form>
-    
-        </div>
-    </div>
-
     <div class="row g-3">
 
         <div class="col-md-3">

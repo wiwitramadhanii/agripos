@@ -14,7 +14,7 @@
             </p>
         </div>
 
-        <a href="{{ route('branches.index') }}"
+        <a href="{{ route('owner.branches.index') }}"
            class="btn btn-outline-secondary">
             <i class="fas fa-arrow-left me-1"></i>
             Kembali
@@ -33,7 +33,7 @@
 
         <div class="card-body p-4">
 
-            <form action="{{ route('branches.store') }}" method="POST">
+            <form action="{{ route('owner.branches.store') }}" method="POST">
                 @csrf
 
                 <div class="row">
@@ -135,12 +135,12 @@
                 <!-- Action Buttons -->
                 <div class="d-flex justify-content-end gap-2">
 
-                    <a href="{{ route('branches.index') }}"
+                    <a href="{{ route('owner.branches.index') }}"
                        class="btn btn-light border px-4">
                         Batal
                     </a>
 
-                    <button type="submit" class="btn btn-primary px-4">
+                    <button type="submit" class="btn btn-agripos px-4">
                         <i class="fas fa-save me-1"></i>
                         Simpan Cabang
                     </button>

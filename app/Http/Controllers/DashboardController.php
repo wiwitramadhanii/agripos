@@ -7,15 +7,14 @@ use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    // Dashboard Owner
-    public function owner()
+    // Dashboard Utama Owner
+    public function index()
     {
         $branches = Branch::where('status', 'aktif')
             ->orderBy('branch_name', 'asc')
             ->get();
 
         $totalAktif = Branch::where('status', 'aktif')->count();
-
         $totalNonaktif = Branch::where('status', 'nonaktif')->count();
 
         return view('owner.dashboard', compact(
@@ -25,77 +24,83 @@ class DashboardController extends Controller
         ));
     }
 
-    // Dashboard Admin
+    // Dashboard Admin berdasarkan cabang pilihan Owner
     public function admin()
     {
-        $branches = Branch::where('status', 'aktif')
-            ->orderBy('branch_name', 'asc')
-            ->get();
-        
-        $totalAktif = Branch::where('status', 'aktif')->count();
+        $user = auth()->user();
 
-        $totalNonaktif = Branch::where('status', 'nonaktif')->count();
+        if ($user->role === 'owner') {
 
-        return view('admin.dashboard', compact(
-            'branches',
-            'totalAktif',
-            'totalNonaktif'
-        ));
+            $branchId = session('active_branch');
+    
+            if (!$branchId) {
+                return redirect()->route('owner.dashboard')
+                    ->with('error', 'Silakan pilih cabang terlebih dahulu.');
+            }
+    
+        } else {
+    
+            // Jika Admin, gunakan cabang milik akun Admin
+            $branchId = $user->branch_id;
+    
+        }
+
+        $branch = Branch::where('id', $branchId)->where('status', 'aktif')->first();
+
+        if (!$branch) {
+
+            if ($user->role === 'owner') {
+                session()->forget([
+                    'active_branch',
+                    'active_branch_name'
+                ]);
+    
+                return redirect()->route('owner.dashboard')
+                    ->with('error', 'Cabang tidak ditemukan atau tidak aktif.');
+            }
+    
+            abort(403, 'Cabang tidak ditemukan atau tidak aktif.');
+        }
+
+        $branches = $user->role === 'owner'
+        ? Branch::where('status', 'aktif')
+            ->orderBy('branch_name')
+            ->get()
+        : collect();
+
+        return view('admin.dashboard', compact('branch','branches'));
     }
 
     // Dashboard Kasir
     public function kasir()
     {
-        $branches = Branch::where('status', 'aktif')
-            ->orderBy('branch_name', 'asc')
-            ->get();
+        $branchId = auth()->user()->branch_id;
 
-        $totalAktif = Branch::where('status', 'aktif')->count();
+        $branch = Branch::findOrFail($branchId);
 
-        $totalNonaktif = Branch::where('status', 'nonaktif')->count();
-
-        return view('kasir.dashboard', compact(
-            'branches',
-            'totalAktif',
-            'totalNonaktif'
-        ));
+        return view('kasir.dashboard', compact('branch'));
     }
 
-    // Dashboard utama / daftar cabang
-    public function index()
+    // Owner memilih atau mengganti cabang
+    public function switchBranch(Request $request)
     {
-        $branches = Branch::where('status', 'aktif')
-            ->orderBy('branch_name', 'asc')
-            ->get();
-
-        $totalAktif = Branch::where('status', 'aktif')->count();
-
-        $totalNonaktif = Branch::where('status', 'nonaktif')->count();
-
-        return view('dashboard.index', compact(
-            'branches',
-            'totalAktif',
-            'totalNonaktif'
-        ));
+        abort_unless(auth()->user()->role === 'owner', 403);
+    
+        $request->validate([
+            'branch_id' => 'required|exists:branches,id',
+        ]);
+    
+        $branch = Branch::where('id', $request->branch_id)
+            ->where('status', 'aktif')
+            ->firstOrFail();
+    
+        session([
+            'active_branch' => $branch->id,
+            'active_branch_name' => $branch->branch_name,
+        ]);
+    
+        return redirect()->route('admin.dashboard')
+            ->with('success', 'Berhasil berpindah ke cabang ' . $branch->branch_name);
     }
-
-    // Memilih cabang
-    public function selectBranch(Request $request)
-{
-    $request->validate([
-        'branch_id' => 'required|exists:branches,id'
-    ]);
-
-    $branch = Branch::where('id', $request->branch_id)
-        ->where('status', 'aktif')
-        ->firstOrFail();
-
-    session([
-        'active_branch' => $branch->id
-    ]);
-
-    return redirect()->route('dashboard')
-        ->with('success', 'Cabang berhasil dipilih.');
-}
 }
 

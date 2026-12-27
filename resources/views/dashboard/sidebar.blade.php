@@ -22,13 +22,14 @@
         <small class="text-white-50 d-block mt-4 mb-2">
             MANAJEMEN
         </small>
-
-        <a href="#">
-            <i class="fa-solid fa-users me-2"></i> Karyawan
+        
+        <a href="{{ route('owner.branches.index') }}"
+           class="{{ request()->routeIs('owner.branches.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-store me-2"></i> Cabang
         </a>
 
-        <a href="#">
-            <i class="fa-solid fa-cash-register me-2"></i> Kasir
+        <a href="{{ route('owner.employee.index') }}" class="{{ request()->routeIs('owner.employee.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-users me-2"></i> Karyawan
         </a>
 
         <a href="#">
@@ -36,16 +37,17 @@
         </a>
 
         <a href="#">
+            <i class="fa-solid fa-cash-register me-2"></i> Kasir
+        </a>
+
+        
+
+        <a href="#">
             <i class="fa-solid fa-cart-shopping me-2"></i> Pembelian
         </a>
 
         <a href="#">
             <i class="fa-solid fa-wallet me-2"></i> Piutang
-        </a>
-
-        <a href="{{ route('branches.index') }}"
-           class="{{ request()->routeIs('branches.*') ? 'active' : '' }}">
-            <i class="fa-solid fa-store me-2"></i> Cabang
         </a>
 
         <small class="text-white-50 d-block mt-4 mb-2">

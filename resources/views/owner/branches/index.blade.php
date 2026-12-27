@@ -9,7 +9,7 @@
             <h4 class="font-weight-bold">Pengelolaan Cabang</h4>
         </div>
 
-        <a href="{{ route('branches.create') }}"
+        <a href="{{ route('owner.branches.create') }}"
            class="btn btn-tambah-cabang">
              Tambah Cabang
         </a>
@@ -58,12 +58,12 @@
                                 @endif
                             </td>
                             <td>
-                                <a href="{{ route('branches.edit', $branch->id) }}"
-                                   class="btn btn-sm btn-warning">
+                                <a href="{{ route('owner.branches.edit', $branch->id) }}"
+                                   class="btn btn-sm btn-agripos">
                                     <i class="fas fa-edit"></i>
                                 </a>
 
-                                <form action="{{ route('branches.destroy', $branch->id) }}"
+                                <form action="{{ route('owner.branches.destroy', $branch->id) }}"
                                       method="POST"
                                       class="d-inline"
                                       onsubmit="return confirm('Hapus cabang ini?')">

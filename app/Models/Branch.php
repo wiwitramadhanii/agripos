@@ -15,4 +15,8 @@ class Branch extends Model
         'phone',
         'status',
     ];
+
+    public function karyawans() {
+        return $this->hasMany(AppUser::class, 'branch_id', 'id');
+    }
 }
