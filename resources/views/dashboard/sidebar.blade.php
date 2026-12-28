@@ -32,8 +32,16 @@
             <i class="fa-solid fa-users me-2"></i> Karyawan
         </a>
 
-        <a href="#">
-            <i class="fa-solid fa-box me-2"></i> Produk & Stok
+        <a href="{{ route('owner.categories.index') }}" class="{{ request()->routeIs('owner.categories.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-tags me-2"></i> Kategori Produk
+        </a>
+
+        <a href="{{ route('owner.products.index') }}" class="{{ request()->routeIs('owner.products.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-box me-2"></i> Produk
+        </a>
+
+        <a href="{{ route('owner.stocks.index') }}" class="{{ request()->routeIs('owner.stocks.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-dolly me-2"></i> Stok
         </a>
 
         <a href="#">

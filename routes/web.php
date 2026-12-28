@@ -2,8 +2,11 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\BranchController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KaryawanController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\StockController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman awal
@@ -68,7 +71,22 @@ Route::middleware(['auth'])
                 Route::patch('/{id}/toggle-status', [KaryawanController::class, 'toggleStatus'])
                     ->name('toggleStatus');
             });
-    });
+
+            // MANAJEMEN KATEGORI PRODUK
+            Route::resource('categories', CategoryController::class)->except(['show']);
+
+            // MANAJEMEN PRODUK
+            Route::resource('products', ProductController::class);
+
+            // MANAJEMEN STOK
+            Route::get('/stocks', [StockController::class, 'index'])->name('stocks.index');
+            Route::get('/stocks/in', [StockController::class, 'createIn'])->name('stocks.create-in');
+            Route::post('/stocks/in', [StockController::class, 'storeIn'])->name('stocks.store-in');
+            Route::get('/stocks/out', [StockController::class, 'createOut'])->name('stocks.create-out');
+            Route::post('/stocks/out', [StockController::class, 'storeOut'])->name('stocks.store-out');
+            Route::get('/stocks/history', [StockController::class, 'history'])->name('stocks.history');
+});
+
 
 // DASHBOARD
 Route::middleware(['auth'])->group(function () {

@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
             OwnerSeeder::class,
             AdminSeeder::class,
             KasirSeeder::class,
+            CategorySeeder::class,
+            ProductSeeder::class,
         ]);
     }
 }
