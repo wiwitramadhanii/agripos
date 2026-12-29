@@ -6,6 +6,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KaryawanController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\StockController;
 use Illuminate\Support\Facades\Route;
 
@@ -85,6 +86,10 @@ Route::middleware(['auth'])
             Route::get('/stocks/out', [StockController::class, 'createOut'])->name('stocks.create-out');
             Route::post('/stocks/out', [StockController::class, 'storeOut'])->name('stocks.store-out');
             Route::get('/stocks/history', [StockController::class, 'history'])->name('stocks.history');
+
+            // MANAJEMEN PEMBELIAN
+            Route::resource('purchases', PurchaseController::class)->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            Route::get('/purchases/products/{branch}', [PurchaseController::class,'getProducts'])->name('purchases.products');
 });
 
 

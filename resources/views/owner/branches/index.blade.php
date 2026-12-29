@@ -59,8 +59,8 @@
                             </td>
                             <td>
                                 <a href="{{ route('owner.branches.edit', $branch->id) }}"
-                                   class="btn btn-sm btn-agripos">
-                                    <i class="fas fa-edit"></i>
+                                   class="btn btn-sm btn-light border">
+                                   <i class="fa-solid fa-pen text-warning"></i>
                                 </a>
 
                                 <form action="{{ route('owner.branches.destroy', $branch->id) }}"
@@ -71,8 +71,8 @@
                                     @method('DELETE')
 
                                     <button type="submit"
-                                            class="btn btn-sm btn-danger">
-                                        <i class="fas fa-trash"></i>
+                                            class="btn btn-sm btn-light border">
+                                            <i class="fa-solid fa-trash text-danger"></i>
                                     </button>
                                 </form>
                             </td>

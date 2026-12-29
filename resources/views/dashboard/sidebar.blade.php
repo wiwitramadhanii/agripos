@@ -44,15 +44,15 @@
             <i class="fa-solid fa-dolly me-2"></i> Stok
         </a>
 
+        <a href="{{ route('owner.purchases.index') }}" class="{{ request()->routeIs('owner.purchases.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-cart-shopping me-2"></i> Pembelian
+        </a>
         <a href="#">
             <i class="fa-solid fa-cash-register me-2"></i> Kasir
         </a>
 
         
 
-        <a href="#">
-            <i class="fa-solid fa-cart-shopping me-2"></i> Pembelian
-        </a>
 
         <a href="#">
             <i class="fa-solid fa-wallet me-2"></i> Piutang
@@ -81,11 +81,15 @@
             <i class="fa-solid fa-cash-register me-2"></i> Kasir
         </a>
 
-        <a href="#">
-            <i class="fa-solid fa-box me-2"></i> Produk & Stok
+        <a href="{{ route('owner.products.index') }}" class="{{ request()->routeIs('owner.products.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-box me-2"></i> Produk
         </a>
 
-        <a href="#">
+        <a href="{{ route('owner.stocks.index') }}" class="{{ request()->routeIs('owner.stocks.*') ? 'active' : '' }}">
+            <i class="fa-solid fa-dolly me-2"></i> Stok
+        </a>
+
+        <a href="{{ route('owner.purchases.index') }}" class="{{ request()->routeIs('owner.purchases.*') ? 'active' : '' }}">
             <i class="fa-solid fa-cart-shopping me-2"></i> Pembelian
         </a>
 

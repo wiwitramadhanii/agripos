@@ -2,136 +2,156 @@
 
 namespace Database\Seeders;
 
+use App\Models\Branch;
 use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use RuntimeException;
 
 class ProductSeeder extends Seeder
 {
     public function run(): void
     {
-        $products = [
-            [
-                'sku' => 'AGR-HER-001',
-                'product_name' => 'Roundup 1 Liter',
-                'category' => 'Herbisida',
-                'unit' => 'Botol',
-                'capital_price' => 85000,
-                'wholesale_price' => 95000,
-                'retail_price' => 105000,
-                'initial_stock' => 50,
-                'minimum_stock' => 10,
+        // Ambil kategori berdasarkan nama.
+        $pupuk = Category::where('category_name', 'Pupuk')
+            ->firstOrFail();
+
+        // Data produk dan harga masing-masing cabang.
+        $branchProducts = [
+
+            // CABANG MAKASSAR
+            'CBG001' => [
+                [
+                    'category_id' => $pupuk->id,
+                    'sku' => 'PRD001',
+                    'product_name' => 'Pupuk Urea',
+                    'unit' => 'Sak',
+                    'capital_price' => 200000,
+                    'wholesale_price' => 220000,
+                    'retail_price' => 230000,
+                    'initial_stock' => 50,
+                    'current_stock' => 50,
+                    'minimum_stock' => 5,
+                ],
+                [
+                    'category_id' => $pupuk->id,
+                    'sku' => 'PRD002',
+                    'product_name' => 'Pupuk NPK',
+                    'unit' => 'Sak',
+                    'capital_price' => 250000,
+                    'wholesale_price' => 270000,
+                    'retail_price' => 280000,
+                    'initial_stock' => 30,
+                    'current_stock' => 30,
+                    'minimum_stock' => 5,
+                ],
             ],
-            [
-                'sku' => 'AGR-HER-002',
-                'product_name' => 'Gramoxone 1 Liter',
-                'category' => 'Herbisida',
-                'unit' => 'Botol',
-                'capital_price' => 75000,
-                'wholesale_price' => 85000,
-                'retail_price' => 95000,
-                'initial_stock' => 30,
-                'minimum_stock' => 5,
+
+            // CABANG BULUKUMBA
+            'CBG002' => [
+                [
+                    'category_id' => $pupuk->id,
+                    'sku' => 'PRD001',
+                    'product_name' => 'Pupuk Urea',
+                    'unit' => 'Sak',
+                    'capital_price' => 205000,
+                    'wholesale_price' => 225000,
+                    'retail_price' => 235000,
+                    'initial_stock' => 40,
+                    'current_stock' => 40,
+                    'minimum_stock' => 5,
+                ],
+                [
+                    'category_id' => $pupuk->id,
+                    'sku' => 'PRD002',
+                    'product_name' => 'Pupuk NPK',
+                    'unit' => 'Sak',
+                    'capital_price' => 255000,
+                    'wholesale_price' => 275000,
+                    'retail_price' => 285000,
+                    'initial_stock' => 25,
+                    'current_stock' => 25,
+                    'minimum_stock' => 5,
+                ],
             ],
-            [
-                'sku' => 'AGR-INS-001',
-                'product_name' => 'Decis 100 ml',
-                'category' => 'Insektisida',
-                'unit' => 'Botol',
-                'capital_price' => 35000,
-                'wholesale_price' => 40000,
-                'retail_price' => 45000,
-                'initial_stock' => 40,
-                'minimum_stock' => 10,
+
+            // CABANG BANTAENG
+            'CBG003' => [
+                [
+                    'category_id' => $pupuk->id,
+                    'sku' => 'PRD001',
+                    'product_name' => 'Pupuk Urea',
+                    'unit' => 'Sak',
+                    'capital_price' => 198000,
+                    'wholesale_price' => 218000,
+                    'retail_price' => 228000,
+                    'initial_stock' => 35,
+                    'current_stock' => 35,
+                    'minimum_stock' => 5,
+                ],
+                [
+                    'category_id' => $pupuk->id,
+                    'sku' => 'PRD002',
+                    'product_name' => 'Pupuk NPK',
+                    'unit' => 'Sak',
+                    'capital_price' => 245000,
+                    'wholesale_price' => 265000,
+                    'retail_price' => 275000,
+                    'initial_stock' => 20,
+                    'current_stock' => 20,
+                    'minimum_stock' => 5,
+                ],
             ],
-            [
-                'sku' => 'AGR-INS-002',
-                'product_name' => 'Curacron 500 ml',
-                'category' => 'Insektisida',
-                'unit' => 'Botol',
-                'capital_price' => 65000,
-                'wholesale_price' => 75000,
-                'retail_price' => 85000,
-                'initial_stock' => 25,
-                'minimum_stock' => 5,
-            ],
-            [
-                'sku' => 'AGR-FUN-001',
-                'product_name' => 'Antracol 1 Kg',
-                'category' => 'Fungisida',
-                'unit' => 'Dus',
-                'capital_price' => 55000,
-                'wholesale_price' => 65000,
-                'retail_price' => 75000,
-                'initial_stock' => 35,
-                'minimum_stock' => 8,
-            ],
-            [
-                'sku' => 'AGR-FUN-002',
-                'product_name' => 'Dithane M-45 1 Kg',
-                'category' => 'Fungisida',
-                'unit' => 'Dus',
-                'capital_price' => 60000,
-                'wholesale_price' => 70000,
-                'retail_price' => 80000,
-                'initial_stock' => 20,
-                'minimum_stock' => 5,
-            ],
-            [
-                'sku' => 'AGR-PUP-001',
-                'product_name' => 'Pupuk NPK Mutiara 50 Kg',
-                'category' => 'Pupuk',
-                'unit' => 'Karung',
-                'capital_price' => 650000,
-                'wholesale_price' => 700000,
-                'retail_price' => 750000,
-                'initial_stock' => 40,
-                'minimum_stock' => 10,
-            ],
-            [
-                'sku' => 'AGR-PUP-002',
-                'product_name' => 'Pupuk Urea 50 Kg',
-                'category' => 'Pupuk',
-                'unit' => 'Karung',
-                'capital_price' => 300000,
-                'wholesale_price' => 330000,
-                'retail_price' => 350000,
-                'initial_stock' => 60,
-                'minimum_stock' => 15,
+
+            // CABANG SINJAI
+            'CBG004' => [
+                [
+                    'category_id' => $pupuk->id,
+                    'sku' => 'PRD001',
+                    'product_name' => 'Pupuk Urea',
+                    'unit' => 'Sak',
+                    'capital_price' => 202000,
+                    'wholesale_price' => 222000,
+                    'retail_price' => 232000,
+                    'initial_stock' => 45,
+                    'current_stock' => 45,
+                    'minimum_stock' => 5,
+                ],
+                [
+                    'category_id' => $pupuk->id,
+                    'sku' => 'PRD002',
+                    'product_name' => 'Pupuk NPK',
+                    'unit' => 'Sak',
+                    'capital_price' => 248000,
+                    'wholesale_price' => 268000,
+                    'retail_price' => 278000,
+                    'initial_stock' => 28,
+                    'current_stock' => 28,
+                    'minimum_stock' => 5,
+                ],
             ],
         ];
 
-        foreach ($products as $data) {
+        // Proses seeder setiap cabang.
+        foreach ($branchProducts as $branchCode => $products) {
 
-            $category = Category::where(
-                'category_name',
-                $data['category']
-            )->first();
+            $branch = Branch::where('branch_code', $branchCode)
+                ->first();
 
-            if (!$category) {
-                throw new RuntimeException(
-                    "Kategori {$data['category']} belum tersedia. Periksa CategorySeeder."
-                );
+            // Lewati jika cabang tidak ditemukan atau nonaktif.
+            if (!$branch || $branch->status !== 'aktif') {
+                continue;
             }
 
-            unset($data['category']);
-
-            Product::firstOrCreate(
-                ['sku' => $data['sku']],
-                [
-                    'category_id' => $category->id,
-                    'product_name' => $data['product_name'],
-                    'unit' => $data['unit'],
-                    'capital_price' => $data['capital_price'],
-                    'wholesale_price' => $data['wholesale_price'],
-                    'retail_price' => $data['retail_price'],
-                    'initial_stock' => $data['initial_stock'],
-                    'current_stock' => $data['initial_stock'],
-                    'minimum_stock' => $data['minimum_stock'],
-                ]
-            );
+            foreach ($products as $product) {
+                Product::updateOrCreate(
+                    [
+                        'branch_id' => $branch->id,
+                        'sku' => $product['sku'],
+                    ],
+                    $product
+                );
+            }
         }
     }
 }

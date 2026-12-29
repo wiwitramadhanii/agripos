@@ -139,11 +139,11 @@
 
                                 <td>
                                     @if($category->status === 'Aktif')
-                                        <span class="badge bg-success">
+                                        <span class="badge badge-success">
                                             Aktif
                                         </span>
                                     @else
-                                        <span class="badge bg-secondary">
+                                        <span class="badge badge-secondary">
                                             Nonaktif
                                         </span>
                                     @endif
@@ -153,9 +153,9 @@
                                     <div class="d-flex justify-content-center gap-1">
 
                                         <a href="{{ route('owner.categories.edit', $category->id) }}"
-                                           class="btn btn-sm btn-warning"
+                                            class="btn btn-sm btn-light border"
                                            title="Edit">
-                                            <i class="fa fa-pencil"></i>
+                                           <i class="fa-solid fa-pen text-warning"></i>
                                         </a>
 
                                         <form action="{{ route('owner.categories.destroy', $category->id) }}"
@@ -166,9 +166,9 @@
                                             @method('DELETE')
 
                                             <button type="submit"
-                                                    class="btn btn-sm btn-danger"
+                                                    class="btn btn-sm btn-light border"
                                                     title="Hapus">
-                                                <i class="fa fa-trash"></i>
+                                                <i class="fa-solid fa-trash text-danger"></i>
                                             </button>
                                         </form>
 

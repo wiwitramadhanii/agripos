@@ -188,7 +188,7 @@
                             </a>
 
                             <button type="submit"
-                                    class="btn btn-primary px-4">
+                                    class="btn btn-agripos px-4">
                                 <i class="fas fa-save me-1"></i>
                                 Simpan Perubahan
                             </button>
@@ -244,9 +244,9 @@
                         <small class="text-muted d-block">Status Akun</small>
 
                         @if ($karyawan->is_active)
-                            <span class="badge bg-success">Aktif</span>
+                            <span class="badge badge-success">Aktif</span>
                         @else
-                            <span class="badge bg-secondary">Nonaktif</span>
+                            <span class="badge badge-secondary">Nonaktif</span>
                         @endif
                     </div>
 

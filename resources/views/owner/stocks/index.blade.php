@@ -164,7 +164,7 @@
                 </div>
 
                 <div class="col-md-2 d-flex gap-2">
-                    <button type="submit" class="btn btn-primary flex-grow-1">
+                    <button type="submit" class="btn btn-agripos flex-grow-1">
                         <i class="fa-solid fa-filter me-1"></i>
                         Filter
                     </button>
@@ -234,17 +234,17 @@
 
                                 <td>
                                     @if($product->current_stock == 0)
-                                        <span class="badge bg-danger">
+                                        <span class="badge badge-danger">
                                             Habis
                                         </span>
 
                                     @elseif($product->current_stock <= $product->minimum_stock)
-                                        <span class="badge bg-warning text-dark">
+                                        <span class="badge badge-warning text-dark">
                                             Stok Minimum
                                         </span>
 
                                     @else
-                                        <span class="badge bg-success">
+                                        <span class="badge badge-success">
                                             Aman
                                         </span>
                                     @endif
@@ -271,22 +271,67 @@
             </div>
 
             {{-- Pagination --}}
-            <div class="d-flex flex-wrap justify-content-between align-items-center mt-3">
+            <div class="row align-items-center mt-4">
 
-                <div class="text-muted small mb-2">
-                    Menampilkan
-                    {{ $products->firstItem() ?? 0 }}
-                    sampai
-                    {{ $products->lastItem() ?? 0 }}
-                    dari
-                    {{ $products->total() }}
-                    produk
+                {{-- Informasi data --}}
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <span class="text-muted small">
+                        Menampilkan
+                        <strong>{{ $products->firstItem() ?? 0 }}</strong>
+                        -
+                        <strong>{{ $products->lastItem() ?? 0 }}</strong>
+                        dari
+                        <strong>{{ $products->total() }}</strong>
+                        produk
+                    </span>
                 </div>
-
-                <div>
-                    {{ $products->links() }}
+            
+                {{-- Navigasi --}}
+                <div class="col-md-6 d-flex justify-content-center justify-content-md-end">
+                    <nav aria-label="Navigasi halaman">
+                        <ul class="pagination pagination-sm mb-0">
+            
+                            {{-- Previous --}}
+                            @if ($products->onFirstPage())
+                                <li class="page-item disabled">
+                                    <span class="page-link">‹</span>
+                                </li>
+                            @else
+                                <li class="page-item">
+                                    <a class="page-link"
+                                       href="{{ $products->previousPageUrl() }}">
+                                        ‹
+                                    </a>
+                                </li>
+                            @endif
+            
+                            {{-- Nomor halaman --}}
+                            @foreach ($products->getUrlRange(1, $products->lastPage()) as $page => $url)
+                                <li class="page-item {{ $products->currentPage() == $page ? 'active' : '' }}">
+                                    <a class="page-link" href="{{ $url }}">
+                                        {{ $page }}
+                                    </a>
+                                </li>
+                            @endforeach
+            
+                            {{-- Next --}}
+                            @if ($products->hasMorePages())
+                                <li class="page-item">
+                                    <a class="page-link"
+                                       href="{{ $products->nextPageUrl() }}">
+                                        ›
+                                    </a>
+                                </li>
+                            @else
+                                <li class="page-item disabled">
+                                    <span class="page-link">›</span>
+                                </li>
+                            @endif
+            
+                        </ul>
+                    </nav>
                 </div>
-
+            
             </div>
 
         </div>

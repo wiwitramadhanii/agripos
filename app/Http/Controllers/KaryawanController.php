@@ -64,35 +64,23 @@ class KaryawanController extends Controller
      * Menyimpan karyawan baru.
      */
     public function store(Request $request)
-{
-    $validated = $request->validate([
-        'name' => 'required|string|max:255',
-        'employee_id' => 'required|string|max:50|unique:users,employee_id',
-        'role' => 'required|in:admin,kasir',
-        'branch_id' => 'required|exists:branches,id',
-        'password' => 'required|string|min:8|confirmed',
-    ]);
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'employee_id' => 'required|string|max:50|unique:app_users,employee_id',
+            'role' => 'required|in:admin,kasir',
+            'branch_id' => 'required|exists:branches,id',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
 
-    $validated['password'] = Hash::make($validated['password']);
+        $validated['password'] = Hash::make($validated['password']);
 
-    AppUser::create($validated);
+        AppUser::create($validated);
 
-    return redirect()
-        ->route('owner.employee.index')
-        ->with('success', 'Karyawan berhasil ditambahkan.');
-}
-
-    /**
-     * Menampilkan detail karyawan.
-     */
-    // public function show(string $id)
-    // {
-    //     $karyawan = AppUser::whereIn('role', ['admin', 'kasir'])
-    //         ->with('branch')
-    //         ->findOrFail($id);
-
-    //     return view('owner.employee.show', compact('karyawan'));
-    // }
+        return redirect()
+            ->route('owner.employee.index')
+            ->with('success', 'Karyawan berhasil ditambahkan.');
+    }
 
     /**
      * Menampilkan form edit karyawan.

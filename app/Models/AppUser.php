@@ -32,10 +32,30 @@ class AppUser extends Authenticatable
         ];
     }
 
+    // Relasi cabang
     public function branch()
     {
-        return $this->belongsTo(Branch::class, 'branch_id', 'id');
+        return $this->belongsTo(Branch::class);
     }
 
-    
+    // Relasi produk jika diperlukan
+    public function isOwner()
+    {
+        return $this->role === 'owner';
+    }
+
+    public function isAdmin()
+    {
+        return $this->role === 'admin';
+    }
+
+    public function isKasir()
+    {
+        return $this->role === 'kasir';
+    }
+
+    public function purchases()
+    {
+        return $this->hasMany(Purchase::class, 'branch_id', 'branch_id');
+    }
 }

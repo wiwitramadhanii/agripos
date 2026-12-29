@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Branch extends Model
 {
-    protected $table = 'branches';
-
     protected $fillable = [
         'branch_code',
         'branch_name',
@@ -16,7 +14,18 @@ class Branch extends Model
         'status',
     ];
 
-    public function karyawans() {
-        return $this->hasMany(AppUser::class, 'branch_id', 'id');
+    public function appUsers()
+    {
+        return $this->hasMany(AppUser::class, 'branch_id');
+    }
+
+    public function products()
+    {
+        return $this->hasMany(Product::class, 'branch_id');
+    }
+
+    public function purchases()
+    {
+        return $this->hasMany(Purchase::class);
     }
 }

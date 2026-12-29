@@ -103,6 +103,121 @@
         .btn-agripos:focus {
             box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
         }
+
+        .pagination {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 0;
+        }
+
+        .pagination .page-link {
+            min-width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+            border: 1px solid #dee2e6;
+            border-radius: 6px !important;
+            color: #495057;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .pagination .page-item.active .page-link {
+            background-color: #157347;
+            border-color: #146c43;
+            color: #fff;
+        }
+
+        .pagination .page-item.disabled .page-link {
+            color: #adb5bd;
+            background-color: #f8f9fa;
+        }
+
+        .btn-tambah-cabang {
+            background-color: #24734a;
+            color: white;
+            border: 1px solid #24734a;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-tambah-cabang:hover {
+            background-color: #195c39;
+            border-color: #195c39;
+            color: white;
+        }
+        .badge-success {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+
+            background: #E5F6EC !important;
+            color: #16834E !important;
+
+            border: 1px solid #B7E4C7;
+            border-radius: 50px;
+
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+
+            box-shadow: 0 2px 5px rgba(25, 135, 84, 0.06);
+        }
+
+        .badge-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+
+            background: #F1F3F5 !important;
+            color: #68737D !important;
+
+            border: 1px solid #DCE1E5;
+            border-radius: 50px;
+
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+        }   
+
+        /* Ikon badge */
+        .badge-success i {
+            color: #198754 !important;
+            font-size: 8px;
+        }
+
+        .badge-secondary i {
+            color: #89939C !important;
+            font-size: 8px;
+        }
+
+        /* Hover Effect */
+        .badge-success,
+        .badge-secondary {
+            transition: all 0.2s ease;
+        }
+
+        .badge-success:hover {
+            background: #D1F0DD !important;
+            border-color: #8DD3A9;
+            transform: translateY(-1px);
+        }
+
+        .badge-secondary:hover {
+            background: #E5E9ED !important;
+            transform: translateY(-1px);
+        }
     </style>
 </head>
 
@@ -129,6 +244,7 @@
     </main> --}}
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
 
 </body>
 

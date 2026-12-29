@@ -225,11 +225,11 @@
 
                                 <td>
                                     @if($karyawan->is_active)
-                                        <span class="badge bg-success">
+                                        <span class="badge badge-success">
                                             Aktif
                                         </span>
                                     @else
-                                        <span class="badge bg-secondary">
+                                        <span class="badge badge-secondary">
                                             Nonaktif
                                         </span>
                                     @endif
