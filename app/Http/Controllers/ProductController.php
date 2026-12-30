@@ -2,38 +2,89 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Branch;
 use App\Models\Category;
 use App\Models\Product;
-use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
-    // Menampilkan daftar produk
-    public function index(Request $request)
+    /**
+     * Menentukan cabang berdasarkan pengguna login.
+     *
+     * Owner : menggunakan cabang yang dipilih melalui session.
+     * Admin : menggunakan branch_id miliknya sendiri.
+     */
+    private function getBranchId(): int
     {
         $user = auth()->user();
 
-        $query = Product::with('category', 'branch');
+        abort_unless(
+            $user->isOwner() || $user->isAdmin(),
+            403,
+            'Anda tidak memiliki akses untuk mengelola produk.'
+        );
 
-        // Filter berdasarkan cabang aktif
-        if ($user->role === 'owner') {
+        if ($user->isOwner()) {
+            $branchId = session('active_branch');
 
-            $activeBranch = session('active_branch');
-
-            if ($activeBranch) {
-                $query->where('branch_id', $activeBranch);
-            } else {
-                // Jika belum memilih cabang, jangan tampilkan produk
-                $query->whereRaw('1 = 0');
+            if (!$branchId) {
+                abort(403, 'Silakan pilih cabang terlebih dahulu.');
             }
-
         } else {
-            // Admin hanya melihat produk cabangnya sendiri
-            $query->where('branch_id', $user->branch_id);
+            $branchId = $user->branch_id;
+
+            if (!$branchId) {
+                abort(403, 'Akun admin belum terhubung dengan cabang.');
+            }
         }
 
-        // Pencarian
+        $branchExists = Branch::where('id', $branchId)
+            ->where('status', 'aktif')
+            ->exists();
+
+        if (!$branchExists) {
+            abort(403, 'Cabang tidak ditemukan atau tidak aktif.');
+        }
+
+        return (int) $branchId;
+    }
+
+    /**
+     * Memastikan produk merupakan milik cabang pengguna.
+     */
+    private function getAuthorizedProduct(
+        Product $product,
+        int $branchId
+    ): Product {
+        return Product::where('branch_id', $branchId)
+            ->where('id', $product->id)
+            ->firstOrFail();
+    }
+
+    /**
+     * Menentukan kategori yang boleh digunakan cabang.
+     */
+    private function getCategories(int $branchId)
+    {
+        return Category::where('branch_id', $branchId)
+            ->where('status', 'Aktif')
+            ->orderBy('category_name')
+            ->get();
+    }
+
+    /**
+     * Menampilkan daftar produk.
+     */
+    public function index(Request $request)
+    {
+        $branchId = $this->getBranchId();
+
+        $query = Product::with(['category', 'branch'])
+            ->where('branch_id', $branchId);
+
+        // Pencarian produk.
         $query->when($request->search, function ($q, $search) {
             $q->where(function ($subQuery) use ($search) {
                 $subQuery->where('sku', 'like', "%{$search}%")
@@ -41,10 +92,17 @@ class ProductController extends Controller
             });
         });
 
-        // Filter kategori
-        $query->when($request->category_id, function ($q, $categoryId) {
-            $q->where('category_id', $categoryId);
-        });
+        // Filter kategori.
+        if ($request->filled('category_id')) {
+            $query->whereHas('category', function ($categoryQuery) use (
+                $request,
+                $branchId
+            ) {
+                $categoryQuery
+                    ->where('id', $request->category_id)
+                    ->where('branch_id', $branchId);
+            });
+        }
 
         $products = $query
             ->latest()
@@ -54,24 +112,42 @@ class ProductController extends Controller
         return view('owner.products.index', compact('products'));
     }
 
-    // Menampilkan form tambah produk
+    /**
+     * Menampilkan form tambah produk.
+     */
     public function create()
     {
-        $categories = Category::where('status', 'Aktif')
-            ->orderBy('category_name')
-            ->get();
+        $branchId = $this->getBranchId();
+
+        $categories = $this->getCategories($branchId);
 
         return view('owner.products.create', compact('categories'));
     }
 
-    // Menyimpan produk baru
+    /**
+     * Menyimpan produk baru.
+     */
     public function store(Request $request)
     {
-        $user = auth()->user();
+        $branchId = $this->getBranchId();
 
         $validated = $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'sku' => 'required|string|max:50|unique:products,sku',
+            'category_id' => [
+                'required',
+                'integer',
+                Rule::exists('categories', 'id')
+                    ->where('branch_id', $branchId)
+                    ->where('status', 'Aktif'),
+            ],
+
+            'sku' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('products', 'sku')
+                    ->where('branch_id', $branchId),
+            ],
+
             'product_name' => 'required|string|max:255',
             'unit' => 'required|string|max:50',
             'capital_price' => 'required|numeric|min:0',
@@ -81,16 +157,10 @@ class ProductController extends Controller
             'minimum_stock' => 'required|integer|min:0',
         ]);
 
-        // Menentukan cabang berdasarkan pengguna login
-        if ($user->role === 'owner') {
-            $validated['branch_id'] = $request->validate([
-                'branch_id' => 'required|exists:branches,id',
-            ])['branch_id'];
-        } else {
-            $validated['branch_id'] = $user->branch_id;
-        }
+        // Cabang ditentukan dari akun/session.
+        $validated['branch_id'] = $branchId;
 
-        // Stok awal menjadi stok saat ini
+        // Stok awal menjadi stok saat ini.
         $validated['current_stock'] = $validated['initial_stock'];
 
         Product::create($validated);
@@ -100,10 +170,16 @@ class ProductController extends Controller
             ->with('success', 'Produk berhasil ditambahkan!');
     }
 
-    // Menampilkan form edit produk
+    /**
+     * Menampilkan form edit produk.
+     */
     public function edit(Product $product)
     {
-        $categories = Category::orderBy('category_name')->get();
+        $branchId = $this->getBranchId();
+
+        $product = $this->getAuthorizedProduct($product, $branchId);
+
+        $categories = $this->getCategories($branchId);
 
         return view('owner.products.edit', compact(
             'product',
@@ -111,12 +187,33 @@ class ProductController extends Controller
         ));
     }
 
-    // Memperbarui produk
+    /**
+     * Memperbarui produk.
+     */
     public function update(Request $request, Product $product)
     {
+        $branchId = $this->getBranchId();
+
+        $product = $this->getAuthorizedProduct($product, $branchId);
+
         $validated = $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'sku' => ['required','string','max:50',Rule::unique('products', 'sku')->ignore($product->id),],
+            'category_id' => [
+                'required',
+                'integer',
+                Rule::exists('categories', 'id')
+                    ->where('branch_id', $branchId)
+                    ->where('status', 'Aktif'),
+            ],
+
+            'sku' => [
+                'required',
+                'string',
+                'max:50',
+                Rule::unique('products', 'sku')
+                    ->where('branch_id', $branchId)
+                    ->ignore($product->id),
+            ],
+
             'product_name' => 'required|string|max:255',
             'unit' => 'required|string|max:50',
             'capital_price' => 'required|numeric|min:0',
@@ -124,15 +221,24 @@ class ProductController extends Controller
             'retail_price' => 'required|numeric|min:0',
             'minimum_stock' => 'required|integer|min:0',
         ]);
+
+        // branch_id dan current_stock tidak diubah dari request.
         $product->update($validated);
-        
-        return redirect()->route('owner.products.index')->with('success', 'Produk berhasil diperbarui!');
+
+        return redirect()
+            ->route('owner.products.index')
+            ->with('success', 'Produk berhasil diperbarui!');
     }
 
-
-    // Menghapus produk
+    /**
+     * Menghapus produk.
+     */
     public function destroy(Product $product)
     {
+        $branchId = $this->getBranchId();
+
+        $product = $this->getAuthorizedProduct($product, $branchId);
+
         $product->delete();
 
         return redirect()

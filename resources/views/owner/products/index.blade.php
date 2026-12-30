@@ -235,9 +235,9 @@
                                             @method('DELETE')
 
                                             <button type="submit"
-                                                    class="btn btn-sm btn-outline-danger"
+                                                    class="btn btn-sm btn-light border"
                                                     title="Hapus">
-                                                <i class="fas fa-trash"></i>
+                                                    <i class="fa-solid fa-trash text-danger"></i>
                                             </button>
                                         </form>
 

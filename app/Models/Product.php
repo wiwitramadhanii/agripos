@@ -34,25 +34,35 @@ class Product extends Model
         ];
     }
 
-    // Relasi ke kategori
+    /**
+     * Relasi ke kategori.
+     */
     public function category(): BelongsTo
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Category::class, 'category_id');
     }
 
-    // Relasi ke stok
+    /**
+     * Relasi ke cabang.
+     */
+    public function branch(): BelongsTo
+    {
+        return $this->belongsTo(Branch::class, 'branch_id');
+    }
+
+    /**
+     * Relasi ke riwayat transaksi stok.
+     */
     public function stocks(): HasMany
     {
-        return $this->hasMany(Stock::class);
+        return $this->hasMany(Stock::class, 'product_id');
     }
 
-    public function branch()
+    /**
+     * Relasi ke pembelian.
+     */
+    public function purchases(): HasMany
     {
-        return $this->belongsTo(Branch::class);
-    }
-
-    public function purchases()
-    {
-        return $this->hasMany(Purchase::class);
+        return $this->hasMany(Purchase::class, 'product_id');
     }
 }

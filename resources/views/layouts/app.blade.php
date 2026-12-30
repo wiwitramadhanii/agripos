@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
             background: #f4f7f5;
             font-family: Arial, sans-serif;
         }
-        
+
         .navbar {
             width: 100%;
             height: 70px;
@@ -88,18 +88,19 @@
                 margin-left: 0;
             }
         }
+
         .btn-agripos {
             background-color: #198754;
             border-color: #198754;
             color: #fff;
         }
-        
+
         .btn-agripos:hover {
             background-color: #157347;
             border-color: #146c43;
             color: #fff;
         }
-        
+
         .btn-agripos:focus {
             box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
         }
@@ -151,6 +152,7 @@
             border-color: #195c39;
             color: white;
         }
+
         .badge-success {
             display: inline-flex;
             align-items: center;
@@ -189,7 +191,7 @@
             letter-spacing: 0.3px;
 
             box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
-        }   
+        }
 
         /* Ikon badge */
         .badge-success i {
@@ -217,6 +219,50 @@
         .badge-secondary:hover {
             background: #E5E9ED !important;
             transform: translateY(-1px);
+        }
+
+        /* LOGOUT BUTTON */
+        .logout-form {
+            margin: 0;
+            width: 100%;
+        }
+
+        .logout-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 11px 16px;
+            border: 1px solid #ffe0e0;
+            border-radius: 10px;
+            background: #fff5f5;
+            color: #dc3545;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .logout-button i {
+            font-size: 15px;
+        }
+
+        .logout-button:hover {
+            background: #dc3545;
+            color: #ffffff;
+            border-color: #dc3545;
+            box-shadow: 0 4px 12px rgba(220, 53, 69, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .logout-button:active {
+            transform: scale(0.97);
+        }
+
+        .logout-button:focus-visible {
+            outline: 3px solid rgba(220, 53, 69, 0.25);
+            outline-offset: 3px;
         }
     </style>
 </head>

@@ -350,7 +350,7 @@
 
             <button type="submit" class="login-button">
                 <i class="fas fa-sign-in-alt me-2"></i>
-                Masuk ke Dashboard
+                Masuk
             </button>
 
         </form>

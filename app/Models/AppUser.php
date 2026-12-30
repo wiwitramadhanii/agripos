@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class AppUser extends Authenticatable
@@ -32,30 +32,43 @@ class AppUser extends Authenticatable
         ];
     }
 
-    // Relasi cabang
-    public function branch()
+    /**
+     * Relasi pengguna dengan cabang.
+     */
+    public function branch(): BelongsTo
     {
-        return $this->belongsTo(Branch::class);
+        return $this->belongsTo(Branch::class, 'branch_id');
     }
 
-    // Relasi produk jika diperlukan
-    public function isOwner()
+    /**
+     * Memeriksa apakah pengguna adalah owner.
+     */
+    public function isOwner(): bool
     {
         return $this->role === 'owner';
     }
 
-    public function isAdmin()
+    /**
+     * Memeriksa apakah pengguna adalah admin.
+     */
+    public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }
 
-    public function isKasir()
+    /**
+     * Memeriksa apakah pengguna adalah kasir.
+     */
+    public function isKasir(): bool
     {
-        return $this->role === 'kasir';
+        return in_array($this->role, ['cashier', 'kasir'], true);
     }
 
-    public function purchases()
+    /**
+     * Memeriksa apakah pengguna memiliki cabang.
+     */
+    public function hasBranch(): bool
     {
-        return $this->hasMany(Purchase::class, 'branch_id', 'branch_id');
+        return !is_null($this->branch_id);
     }
 }

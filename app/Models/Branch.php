@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Branch extends Model
 {
@@ -14,18 +15,36 @@ class Branch extends Model
         'status',
     ];
 
-    public function appUsers()
+    /**
+     * Semua pengguna yang terdaftar pada cabang.
+     */
+    public function appUsers(): HasMany
     {
         return $this->hasMany(AppUser::class, 'branch_id');
     }
 
-    public function products()
+    /**
+     * Admin yang bertanggung jawab pada cabang.
+     */
+    public function admins(): HasMany
+    {
+        return $this->hasMany(AppUser::class, 'branch_id')
+            ->where('role', 'admin');
+    }
+
+    /**
+     * Produk milik cabang.
+     */
+    public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'branch_id');
     }
 
-    public function purchases()
+    /**
+     * Pembelian milik cabang.
+     */
+    public function purchases(): HasMany
     {
-        return $this->hasMany(Purchase::class);
+        return $this->hasMany(Purchase::class, 'branch_id');
     }
 }

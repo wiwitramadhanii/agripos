@@ -156,9 +156,10 @@
                                             @csrf
                                             @method('DELETE')
 
-                                            <button class="btn btn-sm btn-danger"
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-light border"
                                                     title="Hapus">
-                                                <i class="fa fa-trash"></i>
+                                                    <i class="fa-solid fa-trash text-danger"></i>
                                             </button>
 
                                         </form>

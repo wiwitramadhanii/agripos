@@ -66,11 +66,12 @@
                 <li><hr class="dropdown-divider"></li>
 
                 <li>
-                    <form action="{{ route('logout') }}" method="POST">
+                    <form action="{{ route('logout') }}" method="POST" class="logout-form">
                         @csrf
                     
-                        <button type="submit">
-                            Logout
+                        <button type="submit" class="logout-button">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Logout</span>
                         </button>
                     </form>
                 </li>

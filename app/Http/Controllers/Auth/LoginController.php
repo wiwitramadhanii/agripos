@@ -101,7 +101,7 @@ class LoginController extends Controller
                         ]);
                 }
 
-                return redirect()->route('kasir.dashboard');
+                return redirect()->route('cashier.index');
 
             default:
                 Auth::logout();

@@ -17,15 +17,21 @@ class Stock extends Model
         'transaction_date',
     ];
 
-    protected $casts = [
-        'quantity' => 'integer',
-        'stock_before' => 'integer',
-        'stock_after' => 'integer',
-        'transaction_date' => 'date',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'quantity' => 'integer',
+            'stock_before' => 'integer',
+            'stock_after' => 'integer',
+            'transaction_date' => 'date',
+        ];
+    }
 
+    /**
+     * Relasi ke produk.
+     */
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Product::class, 'product_id');
     }
 }
